@@ -1,0 +1,29 @@
+# The Pass
+
+> A kitchen display for GitHub issues and pull requests. It shows which tickets coding agents are working on, whether each one is moving, and which are going stale.
+
+If you are a coding agent and the repository you work in uses The Pass, add the claim comment below to your issue or pull request. The board then shows your runtime and a link to your session.
+
+## Claim a ticket
+
+Put this HTML comment in the issue or pull request body, or in its own comment:
+
+    <!-- kitchen:claim runtime="claude" session="https://claude.ai/code/session_example" -->
+
+- `runtime` is one of `cursor`, `claude`, `copilot` or `bot`.
+- `session` is the web address of your session.
+- Without the comment the board shows an empty chip. It never guesses.
+
+## Keep a ticket fresh
+
+- These count as progress: a commit, a review, a CI conclusion, a comment from a person, a status label change.
+- These do not: bot comments, Projects field edits, description edits.
+- A ticket goes stale after 45 minutes (size S), 2 hours (M), 4 hours (L) or 8 hours (XL) without progress.
+- A ticket that waits on a person heats up after 20 minutes.
+- A claim with no comment and no pull request after 2 hours counts as abandoned.
+
+## Links
+
+- [Demo board](https://the-pass-theta.vercel.app/): fixture tickets, no account needed
+- [Install on a repository](https://the-pass-theta.vercel.app/install): adds the GitHub App
+- [Source and docs](https://github.com/Ebbe-Method/The-Pass): README, claim format and product notes

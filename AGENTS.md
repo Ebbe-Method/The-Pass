@@ -1,8 +1,38 @@
-# The Pass — agent instructions
+# The Pass: agent instructions
 
-Repo-pinned skills win. This is not Fuse On. Do not copy Basecamp, merge-queue, or nightly-promote process here.
+A kitchen display for GitHub issues and pull requests. It shows who is on each ticket, whether it is moving, and whether it is going stale. Read `PRODUCT.md` before you change behaviour and `DESIGN.md` before you change how it looks.
 
-## Pin table
+## Two apps
+
+| Where | What | Role |
+| --- | --- | --- |
+| repo root (`src/`, `api/`) | Vite + React kiosk with Vercel functions | The live demo and the behaviour reference |
+| `pass/` | Rails 8 + Hotwire kiosk on SQLite | The rewrite. It must match the root app |
+
+When you change a rule for freshness, progress, covers or layout in `src/lib/`, change its Ruby twin in `pass/lib/kitchen/` in the same pull request.
+
+## Check your change
+
+```bash
+npm ci
+npm run verify                              # lint, typecheck, tests, build
+cd pass && bundle install && bin/rails test # only when pass/ changed (Ruby 3.2.3)
+```
+
+CI runs both on every pull request. The Vite app runs with `npm run dev`; `/` needs no GitHub account.
+
+## Rules the code does not state
+
+- The kiosk is the homepage. No marketing landing page.
+- The heat pulse on waiting and stale tickets is deliberate. Keep it when you polish.
+- Progress means a commit, a review, a CI conclusion, a comment from a person or a status label change. Bot comments, Projects field edits and description edits do not count.
+- When no claim comment names an agent, show an empty chip. Never guess who is on a ticket.
+- Claim your own ticket so the board can show you: add the comment in `docs/heartbeat.md` to the issue or pull request.
+- This repository is separate from Fuse On. Leave its Basecamp, merge queue and nightly promote process out.
+
+## Skills
+
+Skills pinned here win over your defaults.
 
 | Job | Skill |
 | --- | --- |
@@ -26,7 +56,3 @@ Repo-pinned skills win. This is not Fuse On. Do not copy Basecamp, merge-queue, 
 | Product judgment | `user-feedback-system`, `continuous-discovery`, `jtbd-building`, `zero-to-launch`, `positioning-craft`, `metrics-frameworks`, `growth-embedded`, `ai-startup-building`, `strategic-build`, `ship-decisions` |
 
 Do not pin Beautiful UI as a competing taste skill. Steal Task Rows / Tool Chips / Approval Card craft only.
-
-Heat pulse on waiting/stale is **whitelisted**. Do not strip it in polish.
-
-The kiosk URL is the homepage. No marketing landing page in spec 1.
