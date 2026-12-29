@@ -28,7 +28,8 @@ jobs:
 
   rails:
     name: Rails app (tests)
-    runs-on: ubuntu-latest
+    # ubuntu-latest no longer has a build of the pinned Ruby (3.2.3).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
