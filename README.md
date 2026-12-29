@@ -6,7 +6,7 @@ A kitchen display for GitHub issues and PRs. Who is on it. Is it moving. Is it g
 
 [![the pass](./public/badge.svg)](https://the-pass-theta.vercel.app)
 
-GitHub home: [`Ebbe-Method/kitchen-board`](https://github.com/Ebbe-Method/kitchen-board). Public demo: https://the-pass-theta.vercel.app
+GitHub home: [`Ebbe-Method/The-Pass`](https://github.com/Ebbe-Method/The-Pass). Public demo: https://the-pass-theta.vercel.app
 
 ## Demo
 
