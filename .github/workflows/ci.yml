@@ -36,6 +36,8 @@ jobs:
         working-directory: pass
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips42 # ruby-vips needs it
+        working-directory: .
       - uses: ruby/setup-ruby@v1
         with:
           working-directory: pass
