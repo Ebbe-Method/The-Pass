@@ -45,11 +45,14 @@
     "@vercel/node": {
       "undici": "^6.29.1",
       "path-to-regexp": "^6.3.0",
-      "@vercel/nft": "^1.11.22",
       "@vercel/static-config": {
         "ajv": "^8.18.0"
       }
     },
-    "tar": "^8.0.2"
+    "tar": "^8.0.2",
+    "@vercel/nft": {
+      ".": "^1.11.22",
+      "glob": "^15.0.14"
+    }
   }
 }
